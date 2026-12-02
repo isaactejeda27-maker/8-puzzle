@@ -11,7 +11,7 @@ class Tablero{
         int casillas[3][3];
         int filaVacia;
         int columnaVacia;
-        
+
     public:
         void reiniciarTablero(){
 
@@ -93,17 +93,26 @@ int main() {
     srand(time(0)); //inicializdor de semilla de numeros aleatorios
     Tablero t;
     t.reiniciarTablero();
-    t.mostrarTablero();
-    cout << "Resuelto: " << t.estaResuelto() << endl;      // debe dar 1
-
-    cout << "Mover (2,1): " << t.moverCasilla(2,1) << endl; // debe dar 1
-    t.mostrarTablero();
-    cout << "Resuelto: " << t.estaResuelto() << endl;      // debe dar 0
-
-    cout << "Mover (0,0): " << t.moverCasilla(0,0) << endl; // debe dar 0
-    cout << "Mover (-1,0): " << t.moverCasilla(-1,0) << endl; // debe dar 0, sin tronar
     t.mezclarTablero(50);
-    t.mostrarTablero();
-    cout << "Resuelto: " << t.estaResuelto() << endl;  // debe dar 0
+    int fila, columna;
+    while(!t.estaResuelto()){
+        t.mostrarTablero();
+        cout << "Ingrese la fila y columna de la casilla a mover (0-2) o -1 para salir: ";
+        cin >> fila >> columna;
+        //Validar valor numerico ingresado por el usuario
+        if(cin.fail()){
+        cin.clear();                 // limpia el error de cin
+        cin.ignore(1000, '\n');      // tira lo que el usuario escribió mal
+        cout << "Entrada invalida." << endl;
+        continue;                    // vuelve al inicio del while
+}
+        if(fila == -1 || columna == -1){
+            cout << "Saliste del juego." << endl;
+            break;
+        }
+        if(!t.moverCasilla(fila, columna)){
+            cout << "Movimiento invalido. Intente nuevamente." << endl;
+        }
+    }
     return 0;
 }
