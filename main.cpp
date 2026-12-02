@@ -101,18 +101,23 @@ int main() {
         cin >> fila >> columna;
         //Validar valor numerico ingresado por el usuario
         if(cin.fail()){
-        cin.clear();                 // limpia el error de cin
-        cin.ignore(1000, '\n');      // tira lo que el usuario escribió mal
-        cout << "Entrada invalida." << endl;
-        continue;                    // vuelve al inicio del while
-}
+            cin.clear();                 // limpia el error de cin
+            cin.ignore(1000, '\n');      // tira lo que el usuario escribió mal
+            cout << "Entrada invalida." << endl;
+            continue;                    // vuelve al inicio del while
+        }
         if(fila == -1 || columna == -1){
             cout << "Saliste del juego." << endl;
             break;
         }
         if(!t.moverCasilla(fila, columna)){
             cout << "Movimiento invalido. Intente nuevamente." << endl;
-        }
+        }    
     }
+
+    if(t.estaResuelto()){
+        cout << "¡Felicidades! Has resuelto el puzzle." << endl;
+    }
+    
     return 0;
 }
