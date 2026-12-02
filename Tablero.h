@@ -9,6 +9,9 @@ class Tablero{
         int columnaVacia;
 
     public:
+
+        int obtenerCasilla(int fila, int columna);
+        
         void reiniciarTablero();
 
         void mostrarTablero();

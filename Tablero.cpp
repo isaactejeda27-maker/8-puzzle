@@ -78,4 +78,12 @@ void Tablero::mezclarTablero(int movimientos){
                     columna = rand() % 3;
                 } while(!moverCasilla(fila, columna));
             }
-        }
+    }
+
+        // Devuelve el número de una casilla (0 es el hueco); -1 si está fuera del tablero
+int Tablero::obtenerCasilla(int fila, int columna){
+            if(fila < 0 || fila > 2 || columna < 0 || columna > 2){
+                return -1;
+            }
+        return casillas[fila][columna];
+    }
