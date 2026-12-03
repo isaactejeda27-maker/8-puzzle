@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
+#include <limits>
 #include <string>
 #include "Tablero.h"
 #include "Puntuaciones.h"
@@ -42,24 +43,19 @@ void dibujarTablero(Tablero& t, ALLEGRO_FONT* fuente){
     al_flip_display();
 }
 
-int main(){
-    srand(time(0));
-
-    // 1. Solicitar alias por consola antes de abrir la ventana del puzzle
-    string alias;
-    cout << "Ingresa tu alias (sin espacios): ";
-    cin >> alias;
-
-    // Inicializa Allegro y los módulos que se usan
+// Modo manual actual en ventana Allegro
+void jugarModoManual(const string& alias, Puntuaciones& puntuaciones){
     if(!al_init() || !al_init_primitives_addon() || !al_init_font_addon() || !al_install_mouse()){
-        return -1;
+        cerr << "Error al inicializar Allegro." << endl;
+        return;
     }
 
     ALLEGRO_DISPLAY* ventana = al_create_display(TAM_VENTANA, TAM_VENTANA);
     if(!ventana){
-        return -1;
+        cerr << "Error al crear la ventana." << endl;
+        return;
     }
-    al_set_window_title(ventana, ("8-puzzle - Jugador: " + alias).c_str());
+    al_set_window_title(ventana, ("8-puzzle (Manual) - Jugador: " + alias).c_str());
 
     ALLEGRO_FONT* fuente = al_create_builtin_font();
     ALLEGRO_EVENT_QUEUE* cola = al_create_event_queue();
@@ -67,8 +63,6 @@ int main(){
     al_register_event_source(cola, al_get_mouse_event_source());
 
     Tablero t;
-    Puntuaciones puntuaciones;
-
     t.reiniciarTablero();
     t.mezclarTablero(50);
     dibujarTablero(t, fuente);
@@ -111,5 +105,48 @@ int main(){
     al_destroy_event_queue(cola);
     al_destroy_font(fuente);
     al_destroy_display(ventana);
+}
+
+// Espacio reservado para el modo inteligente (ej. BFS, A* o Greedy)
+void jugarModoInteligente(const string& alias){
+    cout << "\nModo Inteligente seleccionado para el jugador: " << alias << endl;
+    cout << "Este modo aun esta en desarrollo (aqui conectaremos el algoritmo de busqueda)." << endl;
+}
+
+int main(){
+    srand(time(0));
+
+    string alias;
+    cout << "Ingresa tu alias (sin espacios): ";
+    cin >> alias;
+
+    int opcion = 0;
+    do {
+        cout << "\n=== SELECCIONA UN MODO DE JUEGO ===" << endl;
+        cout << "1. Manual" << endl;
+        cout << "2. Inteligente" << endl;
+        cout << "Opcion: ";
+
+        if(!(cin >> opcion)){
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            opcion = 0;
+            cout << "Entrada invalida. Intenta de nuevo." << endl;
+            continue;
+        }
+
+        if(opcion != 1 && opcion != 2){
+            cout << "Opcion no valida. Elige 1 o 2." << endl;
+        }
+    } while(opcion != 1 && opcion != 2);
+
+    Puntuaciones puntuaciones;
+
+    if(opcion == 1){
+        jugarModoManual(alias, puntuaciones);
+    } else if(opcion == 2){
+        jugarModoInteligente(alias);
+    }
+
     return 0;
 }
