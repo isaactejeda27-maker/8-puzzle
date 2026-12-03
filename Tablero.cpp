@@ -9,6 +9,7 @@ using namespace std;
 
 void Tablero::reiniciarTablero(){
 
+        movimientos = 0;
         int k = 1;
         for(int i=0; i<3; i++){
             for(int j=0; j<3; j++){
@@ -50,6 +51,7 @@ bool Tablero::moverCasilla(int fila, int columna){
                     // Actualiza la posición del espacio vacío
                     filaVacia = fila;
                     columnaVacia = columna;
+                    movimientos++;
                     return true;
                 }
             return false; // Movimiento inválido
@@ -70,14 +72,16 @@ bool Tablero::estaResuelto(){
         }
 
         // Mezcla el tablero realizando un número dado de movimientos aleatorios
-void Tablero::mezclarTablero(int movimientos){
-            for(int i=0; i<movimientos; i++){
+void Tablero::mezclarTablero(int Nmover){
+            for(int i=0; i<Nmover; i++){
                 int fila, columna;
                 do{
                     fila = rand() % 3;
                     columna = rand() % 3;
                 } while(!moverCasilla(fila, columna));
             }
+            movimientos = 0; // Reinicia el contador de movimientos después de mezclar
+
     }
 
         // Devuelve el número de una casilla (0 es el hueco); -1 si está fuera del tablero
@@ -86,4 +90,8 @@ int Tablero::obtenerCasilla(int fila, int columna){
                 return -1;
             }
         return casillas[fila][columna];
+    }
+
+int Tablero::obtenerMovimientos(){
+        return movimientos;
     }

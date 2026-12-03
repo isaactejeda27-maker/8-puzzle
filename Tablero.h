@@ -7,6 +7,7 @@ class Tablero{
         int casillas[3][3];
         int filaVacia;
         int columnaVacia;
+        int movimientos;
 
     public:
 
@@ -20,7 +21,9 @@ class Tablero{
 
         bool estaResuelto();
 
-        void mezclarTablero(int movimientos);
+        void mezclarTablero(int Nmover);
+
+        int obtenerMovimientos();
 };
 
 #endif
