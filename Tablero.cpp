@@ -7,6 +7,7 @@
 using namespace std;
 
 
+// Inicializa el tablero en estado resuelto y coloca el hueco en la posición (2, 2)
 void Tablero::reiniciarTablero(){
 
         movimientos = 0;
@@ -24,7 +25,7 @@ void Tablero::reiniciarTablero(){
         }
     }
 
-        // Muestra el tablero en consola; el hueco se ve como "_"
+// Muestra el tablero en consola; el hueco se ve como "_"
 void Tablero::mostrarTablero(){
         for(int i=0; i<3; i++){
             for(int j=0; j<3; j++){
@@ -38,6 +39,7 @@ void Tablero::mostrarTablero(){
         }
     }
 
+// Intenta mover la casilla en (fila, columna) al espacio vacío; devuelve true si se movió, false si no es adyacente
 bool Tablero::moverCasilla(int fila, int columna){
             //que la fila y columna estén dentro de los límites del tablero
             if(fila < 0 || fila > 2 || columna < 0 || columna > 2){
@@ -57,6 +59,7 @@ bool Tablero::moverCasilla(int fila, int columna){
             return false; // Movimiento inválido
         }
 
+// Verifica si el tablero está en estado resuelto (1..8 y 0 al final)
 bool Tablero::estaResuelto(){
             
             int k = 1;
@@ -71,7 +74,7 @@ bool Tablero::estaResuelto(){
             return true;
         }
 
-        // Mezcla el tablero realizando un número dado de movimientos aleatorios
+// Mezcla el tablero realizando un número dado de movimientos aleatorios
 void Tablero::mezclarTablero(int Nmover){
             for(int i=0; i<Nmover; i++){
                 int fila, columna;
@@ -84,7 +87,7 @@ void Tablero::mezclarTablero(int Nmover){
 
     }
 
-        // Devuelve el número de una casilla (0 es el hueco); -1 si está fuera del tablero
+// Devuelve el número de una casilla (0 es el hueco); -1 si está fuera del tablero
 int Tablero::obtenerCasilla(int fila, int columna){
             if(fila < 0 || fila > 2 || columna < 0 || columna > 2){
                 return -1;
@@ -92,6 +95,7 @@ int Tablero::obtenerCasilla(int fila, int columna){
         return casillas[fila][columna];
     }
 
+// Devuelve el número de movimientos realizados desde la última mezcla o reinicio
 int Tablero::obtenerMovimientos(){
         return movimientos;
     }

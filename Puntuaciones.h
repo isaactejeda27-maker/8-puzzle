@@ -19,12 +19,12 @@ public:
     // Lee el archivo completo y llena el arreglo; devuelve cuántos leyó
     int cargarRegistros(Registro lista[], int maximo);
 
-    // Calcula puntos según movimientos: a menos movimientos, más puntos
-    int calcularPuntos(int movimientos);
-
     // Si el alias existe, actualiza sus puntos con el nuevo puntaje (sin sumar anteriores);
     // si no existe, lo agrega como registro nuevo
     void acumularPuntos(string alias, int puntos);
+
+    // Calcula los puntos obtenidos según la cantidad de movimientos y un multiplicador
+    int calcularPuntos(int movimientos, double multiplicador = 1.0);
 
     void mostrarReporte();
 };
