@@ -26,3 +26,5 @@ g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o 8-puzzle
 ```
 
 En Windows, el ejecutable generado se llama `8-puzzle.exe`.
+
+Lee el manual de usuario el PDF
